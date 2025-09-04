@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple E-Commerce Site</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        nav a {
+            margin-right: 15px;
+            text-decoration: none;
+            color: blue;
+        }
+        .page {
+            display: none;
+        }
+        .active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Simple E-Commerce Site</h1>
+    <nav>
+        <a href="#" onclick="showPage('dashboard')">Dashboard</a>
+        <a href="#" onclick="showPage('productDetails')">Product Details</a>
+        <a href="#" onclick="showPage('checkout')">Checkout</a>
+    </nav>
+
+    <hr>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard" class="page active">
+        <h2>Dashboard</h2>
+        <p>Welcome to your dashboard. Here you can see your profile and recent orders.</p>
+    </div>
+
+    <!-- Product Details Page -->
+    <div id="productDetails" class="page">
+        <h2>Product Details</h2>
+        <p>This page shows the details of a selected product, including description, price, and reviews.</p>
+    </div>
+
+    <!-- Checkout Page -->
+    <div id="checkout" class="page">
+        <h2>Checkout</h2>
+        <p>Here you can review your cart and proceed with the payment.</p>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            const activePage = document.getElementById(pageId);
+            if (activePage) {
+                activePage.classList.add('active');
+            }
+        }
+    </script>
+
+</body>
+</html>
